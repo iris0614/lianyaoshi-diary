@@ -2224,7 +2224,7 @@ window.DIARY=[
     "date": "2020-10-11",
     "time": "",
     "title": "闲暇思考：这场疫情后也许国际压力会更大",
-    "markdown": "疫情的控制，政府的能力，社会的认知等等都充分的在这场疫情中得到了大考，当然中国获得了满分，而全世界大多数国家都或多或少的暴露出来了严重的问题，甚至是全面的问题。\n\n![T0KLbD5qZoCsWYxZOUIcQQl5ndd\\.png](Images_attachments/T0KLbD5qZoCsWYxZOUIcQQl5ndd.png)\n\n这种错配后的疫情周期，造成了中国全面的生产\\-出口，很多人担心人民币升值对出口的影响等，其实要把握住核心的问题，今年的出口是疫情错配周期的结果，海外疫情的失控反复\\-\\-财政赤字\\-\\-对方的需求\\-\\-转换成为了率先稳定复工复产的中国订单和中国激增的出口同比数据。\n\n![FLNhbOOV4oRSc4xGSRVceGkwnTe\\.png](Images_attachments/FLNhbOOV4oRSc4xGSRVceGkwnTe.png)\n\n![KoXebwx78ootDsxYgPecinK7nJd\\.png](Images_attachments/KoXebwx78ootDsxYgPecinK7nJd.png)\n\n这场疫情造成了大多数的西方国家的严重双赤字化：财政赤字，贸易赤字。\n\n![CU2JbaEVyomZoSxtjluc31sbnIb\\.png](Images_attachments/CU2JbaEVyomZoSxtjluc31sbnIb.png)\n\n疫情后思考几个问题：\n\n1，如果疫情控制住海外开始复工复产，我们还会有这么高的出口么？\n\n2，各国的政治精英们看到疫情中自身产业链缺失严重的依赖中国后会怎么想国家安全问题？\n\n3，严重的财政赤字，贸易赤字的背后是巨大的中国全球化的机器，这两个缺口造成的巨大的问题是无法通过正常途径弥补的。",
+    "markdown": "疫情的控制、政府的能力、社会的认知等等都充分地在这场疫情中得到了大考，当然中国获得了满分，而全世界大多数国家都或多或少暴露出来了严重的问题，甚至是全面的问题。\n\n![T0KLbD5qZoCsWYxZOUIcQQl5ndd\\.png](Images_attachments/T0KLbD5qZoCsWYxZOUIcQQl5ndd.png)\n\n这种错配后的疫情周期，造成了中国全面的生产出口，很多人担心人民币升值对出口的影响等，其实要把握住核心的问题，今年的出口是疫情错配周期的结果，海外疫情的失控反复\\-\\-财政赤字\\-\\-对方的需求\\-\\-转换成为了率先稳定复工复产的中国订单和中国激增的出口同比数据。\n\n![FLNhbOOV4oRSc4xGSRVceGkwnTe\\.png](Images_attachments/FLNhbOOV4oRSc4xGSRVceGkwnTe.png)\n\n![KoXebwx78ootDsxYgPecinK7nJd\\.png](Images_attachments/KoXebwx78ootDsxYgPecinK7nJd.png)\n\n这场疫情造成了大多数的西方国家的严重双赤字化：财政赤字、贸易赤字。\n\n![CU2JbaEVyomZoSxtjluc31sbnIb\\.png](Images_attachments/CU2JbaEVyomZoSxtjluc31sbnIb.png)\n\n疫情后思考几个问题：\n\n1，如果疫情控制住，海外开始复工复产，我们还会有这么高的出口么？\n\n2，各国的政治精英们看到疫情中自身产业链缺失严重依赖中国后会怎么想国家安全问题？\n\n3，严重的财政赤字、贸易赤字的背后是巨大的中国全球化的机器，这两个缺口造成的巨大问题是无法通过正常途径弥补的。",
     "pinned": false,
     "seq": 77,
     "user": false
