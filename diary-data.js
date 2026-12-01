@@ -3725,7 +3725,7 @@ window.DIARY=[
     "date": "2019-01-03",
     "time": "",
     "title": "又一个风险偏好的观察指标出现了异动",
-    "markdown": "2019年的第二个交易日，一组关键的风险衡量组合发生了异常，都说瑞雪兆丰年，可惜的是这样异常的变动怕是隐含了2019年将注定不太平啊。\n\n![V8nfbet5coi5njxBrGxchUXonyb\\.jpg](Images_attachments/V8nfbet5coi5njxBrGxchUXonyb.jpg)\n\nAUDJPY\n\n1个小时之内，澳元瞬间下跌超过3%，日元瞬间涨幅接近4%\n\n> 澳元VS日元绝不是简单的一组交叉汇率，这对组合属于大类资产配置中间非常关键的一组观察数据，它的变动基本就是用汇率去衡量市场风险偏好的重要方法，它和VIX和市场风险之间有着重要的关联，可以说是一个重要的FICC大类资产观察的指标。\n>\n>\n\n很多人称叫澳元日元拆仓，但很少有人仔细地去思考澳日的组合含义，我之前有跟大家分享过，这里面就直接放上链接就好了：\n\n![KKiFbqFg2oyFsixMKB2cZBeangh\\.jpg](Images_attachments/KKiFbqFg2oyFsixMKB2cZBeangh.jpg)\n\n**推荐链接：**\n\nhttps://wallstreetcn\\.com/premium/articles/3232914\n\n也可以参考我在2016年2月份微博上发过的一篇日记《30年的风险偏好》，其中详细解释了AUD/JPY这组货币对在FICC大类资产研究中所隐含的含义。\n\n链接：http://media\\.weibo\\.cn/article?id=2309403938441917261726",
+    "markdown": "2019年的第二个交易日，一组关键的风险衡量组合发生了异常，都说瑞雪兆丰年，可惜的是这样异常的变动怕是隐含了2019年将注定不太平啊。\n\n![V8nfbet5coi5njxBrGxchUXonyb\\.jpg](Images_attachments/V8nfbet5coi5njxBrGxchUXonyb.jpg)\n\nAUDJPY\n\n1个小时之内，澳元瞬间下跌超过3%，日元瞬间涨幅接近4%\n\n> 澳元VS日元绝不是简单的一组交叉汇率，这对组合属于大类资产配置中间非常关键的一组观察数据，它的变动基本就是用汇率去衡量市场风险偏好的重要方法，它和VIX和市场风险之间有着重要的关联，可以说是一个重要的FICC大类资产观察的指标。\n>\n>\n\n很多人称叫澳元日元拆仓，但很少有人仔细地去思考澳日的组合含义，我之前有跟大家分享过，这里面就直接放上链接就好了：\n\n![KKiFbqFg2oyFsixMKB2cZBeangh\\.jpg](Images_attachments/KKiFbqFg2oyFsixMKB2cZBeangh.jpg)\n\n**推荐链接：**\n\nhttps://wallstreetcn\\.com/premium/articles/3232914\n\n也可以参考我在2016年2月份微博上发过的一篇日记《30年的风险偏好》，其中详细解释了AUD/JPY这组货币对在FICC大类资产研究中所隐含的含义。\n\n相关链接：\nhttp://media\\.weibo\\.cn/article?id=2309403938441917261726",
     "pinned": false,
     "seq": 195,
     "user": false
