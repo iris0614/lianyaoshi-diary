@@ -2864,7 +2864,7 @@ window.DIARY=[
     "date": "2019-04-27",
     "time": "",
     "title": "2014年之后的原油看懂这张图的原理就够了",
-    "markdown": "![640\\.jpg](Images_attachments/640%2022.jpg)\n\n- 理解要点：低位和高位是影响改变远期供应的事件出来时候对应的价格。\n\n- 理解要点：低位contango和高位back。\n\n- 理解要点：低位contango的平空和高位back的平多。\n\n- 理解要点：价格和事件影响之间的时间关系。\n\n- 理解要点：全球能源分配格局的改变\n\n- 理解要点：沙特的囚徒困境\n\n- 理解要点：特朗普为什么要干预油价\n\n- 理解要点：沙特对美国的不得不听从\n\n- 理解要点：各方利益的均衡区间\n\n![640\\.jpg](Images_attachments/640%2021.jpg)\n\n![640\\.jpg](Images_attachments/640%2011.jpg)\n\n![640\\.jpg](Images_attachments/640%2024.jpg)",
+    "markdown": "![640\\.jpg](Images_attachments/640%2022.jpg)\n\n- 理解要点：低位和高位是影响改变远期供应的事件出来时候对应的价格。\n\n- 理解要点：低位contango和高位back。\n\n- 理解要点：低位contango的平空和高位back的平多。\n\n- 理解要点：价格和事件影响之间的时间关系。\n\n- 理解要点：全球能源分配格局的改变\n\n- 理解要点：沙特的囚徒困境\n\n- 理解要点：特朗普为什么要干预油价\n\n- 理解要点：沙特不得不听从美国\n\n- 理解要点：各方利益的均衡区间\n\n![640\\.jpg](Images_attachments/640%2021.jpg)\n\n![640\\.jpg](Images_attachments/640%2011.jpg)\n\n![640\\.jpg](Images_attachments/640%2024.jpg)",
     "pinned": false,
     "seq": 175,
     "user": false
@@ -4662,4 +4662,4 @@ window.DIARY=[
     "seq": 283,
     "user": false
   }
-];
+]
