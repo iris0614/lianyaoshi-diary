@@ -2423,8 +2423,8 @@ window.DIARY=[
     "id": "2018-04-03",
     "date": "2018-04-03",
     "time": "",
-    "title": "互联网巨头最不该的就是不要挑战那个“分配的权力”",
-    "markdown": "从FB到推特 谷歌 亚马逊，华尔街的互联网世界似乎正在经受着巨大的冲击和挑战，这绝不是一个简单账面的冲击，而是一种来自于更深“价值观”的冲击。\n\n![PS81b38CgodkdWxPeTickyQQnCg\\.jpg](Images_attachments/PS81b38CgodkdWxPeTickyQQnCg.jpg)\n\n![JdIcba2u2oUhTAx8dBbcubdzno3\\.jpg](Images_attachments/JdIcba2u2oUhTAx8dBbcubdzno3.jpg)\n\n我在这里就不用更多的语言去表达，翻翻年底达沃斯论坛里索罗斯先生的讲话，索罗斯先生对于互联网企业的垄断认识之深刻恐怕是很多人完全想象不到的，读一读细细琢磨琢磨，你或许会思绪良多。\n\n**索罗斯演讲的这段内容**\n\n也许是巧合，也许是共鸣，著名导演斯皮尔伯格最新上映的电影《头号玩家》其深刻程度，完全不亚于索罗斯先生的讲话，甚至更加形象的搬上了电影屏幕。\n\n![UFpzbvZ0voOzhjx6ZUpcIaJsn4y\\.jpg](Images_attachments/UFpzbvZ0voOzhjx6ZUpcIaJsn4y.jpg)\n\n互联网最著名的那句话：“我们来改变世界”，但这并不意味着可以触碰不该触碰的底线，索罗斯先生的讲话告诉了我们那些不该触碰的底线，斯皮尔伯格的电影中也试图告诉我们的互联网最不该的触碰的那些底线。\n\n如果你还不理解两位大师想表述的核心内容，真的不需要更多的文字去解释现在互联网巨头们到底发生了，120分钟真正可以告诉你答案。",
+    "title": "互联网巨头最不该的就是挑战那个“分配的权力”：",
+    "markdown": "从FB到推特、谷歌、亚马逊，华尔街的互联网世界似乎正在经受巨大的冲击和挑战。这绝不只是账面上的冲击，更是“价值观”层面的一种冲击。\n\n![PS81b38CgodkdWxPeTickyQQnCg\\.jpg](Images_attachments/PS81b38CgodkdWxPeTickyQQnCg.jpg)\n\n![JdIcba2u2oUhTAx8dBbcubdzno3\\.jpg](Images_attachments/JdIcba2u2oUhTAx8dBbcubdzno3.jpg)\n\n我在这里就不多说了，翻翻年底达沃斯论坛上索罗斯先生的讲话。他对互联网企业垄断的认识有多深刻，恐怕是很多人完全想象不到的。读一读，细细琢磨琢磨，你或许会有不少感触。\n\n**索罗斯演讲的这段内容**\n\n也许是巧合，也许是共鸣，著名导演斯皮尔伯格最新上映的电影《头号玩家》，其深刻程度完全不亚于索罗斯先生的讲话，甚至更形象地把这些问题搬上了银幕。\n\n![UFpzbvZ0voOzhjx6ZUpcIaJsn4y\\.jpg](Images_attachments/UFpzbvZ0voOzhjx6ZUpcIaJsn4y.jpg)\n\n互联网最著名的那句话：“我们来改变世界”，但这并不意味着可以触碰不该触碰的底线，索罗斯先生的讲话告诉了我们那些不该触碰的底线，斯皮尔伯格的电影中也试图告诉我们的互联网最不该触碰的那些底线。\n\n如果你还不理解两位大师想表述的核心内容，真的不需要更多文字去解释现在互联网巨头们到底发生了什么，120分钟可以告诉你真正的答案。",
     "pinned": false,
     "seq": 231,
     "user": false
