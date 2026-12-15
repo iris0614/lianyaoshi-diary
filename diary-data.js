@@ -2014,7 +2014,7 @@ window.DIARY=[
     "date": "2018-11-03",
     "time": "",
     "title": "周末发几个关于油价相关投资的几个图表",
-    "markdown": "**1，汇率角度关注挪威克朗**\n\n![UvwsbhGxMoPHavxuJL9cz4I1nbc\\.jpg](Images_attachments/UvwsbhGxMoPHavxuJL9cz4I1nbc.jpg)\n\n虽然挪威今年有过一次加息，比ECB还主动和积极，而且自己的CPI也都处在高位，但很显然汇率市场上NOK的表现则是偏弱，挪威克朗的一次加息无法扭转和美国之间利差加大的趋势，一旦欧洲央行很快退出被证伪同时叠加油价的进一步上行逻辑被证伪，挪威克朗则快速的逼近一个重要的支撑位；随着油价的下跌，这对于挪威的通胀预期展望来说并不乐观。\n\n**2，权益角度关注页岩油相关的美股上市公司。**\n\n![K1ebbK8aPoAjQKxX6WfcBKddn2g\\.jpg](Images_attachments/K1ebbK8aPoAjQKxX6WfcBKddn2g.jpg)\n\n随着油价的结构转变和下跌，美国页岩油产业链上的企业股价压力又再次的呈现，CDS都有了不同程度的上升。\n\n![IkXybF77goVxvMxrDTlcNh6xnRd\\.jpg](Images_attachments/IkXybF77goVxvMxrDTlcNh6xnRd.jpg)\n\n![IHRVbH6X2ogMqlxhXwmchMD7nsh\\.jpg](Images_attachments/IHRVbH6X2ogMqlxhXwmchMD7nsh.jpg)\n\n![TTJBbQck0oW1mTxKZhUcqY6cn6f\\.jpg](Images_attachments/TTJBbQck0oW1mTxKZhUcqY6cn6f.jpg)",
+    "markdown": "**1.汇率角度关注挪威克朗**\n\n![UvwsbhGxMoPHavxuJL9cz4I1nbc\\.jpg](Images_attachments/UvwsbhGxMoPHavxuJL9cz4I1nbc.jpg)\n\n虽然挪威今年有过一次加息，比ECB还主动和积极，而且自己的CPI也都处在高位，但很显然汇率市场上NOK的表现则是偏弱，挪威克朗的一次加息无法扭转和美国之间利差加大的趋势，一旦欧洲央行很快退出宽松货币政策的预期被证伪，再叠加油价进一步上行的逻辑被证伪，挪威克朗就会快速逼近一个重要的支撑位。随着油价下跌，挪威的通胀前景也不太乐观。\n\n**2.权益角度关注页岩油相关的美股上市公司**\n\n![K1ebbK8aPoAjQKxX6WfcBKddn2g\\.jpg](Images_attachments/K1ebbK8aPoAjQKxX6WfcBKddn2g.jpg)\n\n随着油价结构转变、价格下跌，美国页岩油产业链上的企业股价再次承压，CDS也出现了不同程度的上升。\n\n![IkXybF77goVxvMxrDTlcNh6xnRd\\.jpg](Images_attachments/IkXybF77goVxvMxrDTlcNh6xnRd.jpg)\n\n![IHRVbH6X2ogMqlxhXwmchMD7nsh\\.jpg](Images_attachments/IHRVbH6X2ogMqlxhXwmchMD7nsh.jpg)\n\n![TTJBbQck0oW1mTxKZhUcqY6cn6f\\.jpg](Images_attachments/TTJBbQck0oW1mTxKZhUcqY6cn6f.jpg)",
     "pinned": false,
     "seq": 206,
     "user": false
