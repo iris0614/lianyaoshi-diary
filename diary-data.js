@@ -4527,7 +4527,7 @@ window.DIARY=[
     "date": "2016-03-10",
     "time": "",
     "title": "新西兰通胀预期将进一步下滑，澳元纽元比价完成头肩底架构。",
-    "markdown": "新西兰央行降息25bp，rbnz央行行长进一步强调了两个方面：\n\n①新西兰通胀预期将进一步下滑\n\n②全球风险不确定性\n\n③纽元高企、人民币贬值影响新西兰贸易量。利率互换曲线预期包含两次降息操作，隔夜利率互换1x1年期创下新低，3月ois隐含进一步降息的可能，目前nzd汇率和ois相比较仍有些高估，受到全球套息交易影响，rbnz需要消除利差对于nzd需求的影响，那么一方面要看ecb的行动，还有fed的行动，而澳洲最近不降息的行动会使得澳洲和新西兰利差扩大，澳元纽元比价目前跳涨到1\\.1229水平，升至年内新高，也完成了头肩底的架构\\.\\.\n\n![VKGSbzvbdoaFwyxLptkcC3h9nJc\\.jpg](Images_attachments/VKGSbzvbdoaFwyxLptkcC3h9nJc.jpg)\n\n![DkcqboR18oa5eAxCWVCcLDCdngg\\.jpg](Images_attachments/DkcqboR18oa5eAxCWVCcLDCdngg.jpg)\n\n![NoWpb2BYyogc4jxQPYhcDW2knWb\\.jpg](Images_attachments/NoWpb2BYyogc4jxQPYhcDW2knWb.jpg)",
+    "markdown": "新西兰央行降息25bp，RBNZ行长进一步强调了三个方面：\n\n① 新西兰通胀预期将进一步下滑。\n\n② 全球风险的不确定性。\n\n③ 纽元高企、人民币贬值影响新西兰贸易量。\n\n利率互换曲线的预期包含两次降息操作，隔夜利率互换1×1年期创下新低，3月OIS隐含进一步降息的可能。目前NZD汇率和OIS相比较仍有些高估。受全球套息交易影响，RBNZ需要消除利差对于NZD需求的影响，那么一方面要看ECB的行动，另一方面还要看FED的行动。而澳洲最近不降息，会使得澳洲和新西兰的利差扩大。澳元兑纽元目前跳涨到1\\.1229，升至年内新高，也完成了头肩底的架构。\n\n![VKGSbzvbdoaFwyxLptkcC3h9nJc\\.jpg](Images_attachments/VKGSbzvbdoaFwyxLptkcC3h9nJc.jpg)\n\n![DkcqboR18oa5eAxCWVCcLDCdngg\\.jpg](Images_attachments/DkcqboR18oa5eAxCWVCcLDCdngg.jpg)\n\n![NoWpb2BYyogc4jxQPYhcDW2knWb\\.jpg](Images_attachments/NoWpb2BYyogc4jxQPYhcDW2knWb.jpg)",
     "pinned": false,
     "seq": 450,
     "user": false
