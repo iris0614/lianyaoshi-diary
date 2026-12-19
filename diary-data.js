@@ -614,7 +614,7 @@ window.DIARY=[
     "date": "2016-03-16",
     "time": "",
     "title": "黄金、美元指数相关的几张图表",
-    "markdown": "1油金比修复到了33\n\n![GHo1bH2xVo60Jdx4pF9cFgbNnDf\\.jpg](Images_attachments/GHo1bH2xVo60Jdx4pF9cFgbNnDf.jpg)\n\n\n\n\n\n2山东猪肉价格和CPI同比\n\n![TCPqbj8a4obQIlx4zL2ceZ4vnYd\\.jpg](Images_attachments/TCPqbj8a4obQIlx4zL2ceZ4vnYd.jpg)\n\n\n\n3ICE咖啡库存这两年下滑非常厉害，目前ICE的咖啡库存接近史无前例的低点。\n\n![AvPRbdqQFosiiuxSRdqcCbf2nfg\\.jpg](Images_attachments/AvPRbdqQFosiiuxSRdqcCbf2nfg.jpg)\n\n\n\n4黄金ETF流入转流出\n\n![NkwObvYvqoP0BRxSVguc34Q5nlf\\.jpg](Images_attachments/NkwObvYvqoP0BRxSVguc34Q5nlf.jpg)\n\n\n\n5黄金看涨期权押注飙升\n\n![VOsrbOOecoKlOYxqEdNcheEmnpe\\.png](Images_attachments/VOsrbOOecoKlOYxqEdNcheEmnpe.png)\n\n\n\n6美元指数的技术分析\n\n![YPUNb7OKio1yxOxykJwcOYponeM\\.jpg](Images_attachments/YPUNb7OKio1yxOxykJwcOYponeM.jpg)",
+    "markdown": "1金油比修复到了33\n\n![GHo1bH2xVo60Jdx4pF9cFgbNnDf\\.jpg](Images_attachments/GHo1bH2xVo60Jdx4pF9cFgbNnDf.jpg)\n\n\n\n\n\n2山东猪肉价格和CPI同比\n\n![TCPqbj8a4obQIlx4zL2ceZ4vnYd\\.jpg](Images_attachments/TCPqbj8a4obQIlx4zL2ceZ4vnYd.jpg)\n\n\n\n3ICE咖啡库存这两年下滑非常厉害，目前ICE的咖啡库存接近史无前例的低点。\n\n![AvPRbdqQFosiiuxSRdqcCbf2nfg\\.jpg](Images_attachments/AvPRbdqQFosiiuxSRdqcCbf2nfg.jpg)\n\n\n\n4黄金ETF流入转流出\n\n![NkwObvYvqoP0BRxSVguc34Q5nlf\\.jpg](Images_attachments/NkwObvYvqoP0BRxSVguc34Q5nlf.jpg)\n\n\n\n5黄金看涨期权押注飙升\n\n![VOsrbOOecoKlOYxqEdNcheEmnpe\\.png](Images_attachments/VOsrbOOecoKlOYxqEdNcheEmnpe.png)\n\n\n\n6美元指数的技术分析\n\n![YPUNb7OKio1yxOxykJwcOYponeM\\.jpg](Images_attachments/YPUNb7OKio1yxOxykJwcOYponeM.jpg)",
     "pinned": false,
     "seq": 443,
     "user": false
