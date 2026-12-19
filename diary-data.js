@@ -3585,7 +3585,7 @@ window.DIARY=[
     "date": "2016-03-22",
     "time": "",
     "title": "悲观情绪修复，原油远期曲线趋平缓",
-    "markdown": "WTI油价主力合约1，2月份两次在30水平，但是远期曲线却发生了悄然的变化，而现在油价的深度CONTANGO曲线已经修复，近月价格已经修复到了前期2月份行情启动水平的2年期远月水平。\n\n当前的价差水平变得更为合理，前期基本面悲观对价格的反映过度导致远期曲线过于陡峭。\n\n近月基本面叠加又有opec宣布开会，远月曲线生产商保值，基本面因素驱动曲线月差修复，基本面\\-曲线变化\\-再到fed给出50刀会对货币政策产生影响（实际是远月的评估水平），整个油到fed的通胀评估的路径很清晰。\n\n![JpOObzFkboAfIXxYdiHcgEY8n8e\\.jpg](Images_attachments/JpOObzFkboAfIXxYdiHcgEY8n8e.jpg)",
+    "markdown": "WTI油价主力合约1、2月份两次在30水平，但是远期曲线却悄然发生了变化，而现在油价的深度contango曲线已经修复，近月价格已经修复到了前期2月份行情启动水平的2年期远月水平。\n\n当前的价差水平变得更为合理，前期基本面悲观对价格的反映过度导致远期曲线过于陡峭。\n\n近月基本面叠加又有OPEC宣布开会，远月曲线生产商保值，基本面因素驱动曲线月差修复。基本面——曲线变化——再到Fed给出50刀会对货币政策产生影响（实际是远月的评估水平），整个油到Fed的通胀评估的路径很清晰。\n\n![JpOObzFkboAfIXxYdiHcgEY8n8e\\.jpg](Images_attachments/JpOObzFkboAfIXxYdiHcgEY8n8e.jpg)",
     "pinned": false,
     "seq": 438,
     "user": false
