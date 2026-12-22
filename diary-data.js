@@ -2704,7 +2704,7 @@ window.DIARY=[
     "date": "2016-03-30",
     "time": "",
     "title": "全世界牛B的股市在哪里？",
-    "markdown": "全世界牛b的股市在哪里？新西兰股票市场最近10年表现远远超出美股和澳洲，仅仅今年一季度以来套利者把新西兰的上市公司股息当作纽元端回报（金融账户股票投资带来的资本流入一季度大增28亿纽元，而总市值推升了180亿美元），借入低利资金，买入新西兰股票（推动汇率走高），新西兰股市连续创出历史新高，资本流动固然好，推起泡沫就不好了\\.\\.\\.\\.\\.（而利差虽然在缩小，但由于新西兰上市公司分红较高，股息作为资产段回报率吸引了大量资金流入）。\n\n![GwlXbv01wo84yKxgzWNc6QARnDe\\.jpg](Images_attachments/GwlXbv01wo84yKxgzWNc6QARnDe.jpg)\n\n![Paz9bvqvooNCV5xJ6QFcU9y6nZe\\.jpg](Images_attachments/Paz9bvqvooNCV5xJ6QFcU9y6nZe.jpg)\n\n![P4ZhbYfgVofSdNxdEVicQxNMn1e\\.jpg](Images_attachments/P4ZhbYfgVofSdNxdEVicQxNMn1e.jpg)\n\n![JZnibBT5tonrpQxa4bccUrctnnf\\.jpg](Images_attachments/JZnibBT5tonrpQxa4bccUrctnnf.jpg)\n\n而纽元和美元之间的利差却在持续缩小，美联储加息一次，而新西兰联储已经降息2次，且市场的OIS和利率预期都在反应还有继续降息的可能，新西兰的实体经济情况也看不到太好的迹象，只是由于新西兰上市公司分红较高，股息作为资产段回报率吸引了大量资金流入而推动资产价格上涨，这样的事情可持续么？汇率是不是给了一次纠错的机会呢？",
+    "markdown": "全世界牛B的股市在哪里？新西兰股票市场最近10年表现远远超出美股和澳洲。仅仅今年一季度以来，套利者把新西兰的上市公司股息当作纽元端回报（金融账户股票投资带来的资本流入一季度大增28亿纽元，而总市值推升了180亿美元），借入低利资金，买入新西兰股票（推动汇率走高）。新西兰股市连续创出历史新高，资本流动固然好，推起泡沫就不好了……（而利差虽然在缩小，但由于新西兰上市公司分红较高，股息作为资产端回报率吸引了大量资金流入。）\n\n![GwlXbv01wo84yKxgzWNc6QARnDe\\.jpg](Images_attachments/GwlXbv01wo84yKxgzWNc6QARnDe.jpg)\n\n![Paz9bvqvooNCV5xJ6QFcU9y6nZe\\.jpg](Images_attachments/Paz9bvqvooNCV5xJ6QFcU9y6nZe.jpg)\n\n![P4ZhbYfgVofSdNxdEVicQxNMn1e\\.jpg](Images_attachments/P4ZhbYfgVofSdNxdEVicQxNMn1e.jpg)\n\n![JZnibBT5tonrpQxa4bccUrctnnf\\.jpg](Images_attachments/JZnibBT5tonrpQxa4bccUrctnnf.jpg)\n\n而纽元和美元之间的利差却在持续缩小，美联储加息一次，而新西兰联储已经降息2次，且市场的OIS和利率预期都在反映还有继续降息的可能。新西兰的实体经济情况也看不到太好的迹象，只是由于新西兰上市公司分红较高，股息作为资产端回报率吸引了大量资金流入而推动资产价格上涨。这样的事情可持续么？汇率是不是给了一次纠错的机会呢？",
     "pinned": false,
     "seq": 432,
     "user": false
