@@ -12,7 +12,19 @@ const state = {
   calDate: "",
   gallery: [],
   galleryIndex: 0,
+  annotations: {},
+  calFilter: "all",
+  annoDraftId: null,
+  annoDirty: false,
+  autosave: true,
 };
+
+const ANNO_KEY = "lianyaoshi-diary:annotations:v1";
+const ANNO_SETTINGS_KEY = "lianyaoshi-diary:annotation-settings:v1";
+const ANNO_NOTE_MAX = 4000;
+const ANNO_DEBOUNCE_MS = 700;
+let annoSaveTimer = 0;
+let applyingRoute = false;
 
 const $ = (id) => document.getElementById(id);
 let searchToken = 0;
@@ -678,6 +690,402 @@ function datedEntries() {
   return state.catalog.filter((entry) => entry.date && !entry.pinned);
 }
 
+function nowIso() {
+  return new Date().toISOString();
+}
+
+function emptyAnnotation(entryId) {
+  return { entryId, starred: false, note: "", updatedAt: "" };
+}
+
+function normalizeAnnotation(raw, fallbackId) {
+  if (!raw || typeof raw !== "object") return null;
+  const entryId = String(raw.entryId || fallbackId || "").trim();
+  if (!entryId) return null;
+  const note = String(raw.note == null ? "" : raw.note).replace(/\r\n/g, "\n");
+  return {
+    entryId,
+    starred: Boolean(raw.starred),
+    note: note.slice(0, ANNO_NOTE_MAX),
+    updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : "",
+  };
+}
+
+function loadAnnotationSettings() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ANNO_SETTINGS_KEY) || "null");
+    if (raw && typeof raw.autosave === "boolean") state.autosave = raw.autosave;
+  } catch (_) {
+    state.autosave = true;
+  }
+}
+
+function saveAnnotationSettings() {
+  try {
+    localStorage.setItem(ANNO_SETTINGS_KEY, JSON.stringify({
+      autosave: state.autosave,
+      debounceMs: ANNO_DEBOUNCE_MS,
+    }));
+  } catch (_) {
+    /* ignore */
+  }
+}
+
+function loadAnnotations() {
+  const next = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem(ANNO_KEY) || "null");
+    const source = raw && raw.annotations && typeof raw.annotations === "object"
+      ? raw.annotations
+      : raw;
+    if (source && typeof source === "object" && !Array.isArray(source)) {
+      Object.keys(source).forEach((key) => {
+        const item = normalizeAnnotation(source[key], key);
+        if (item) next[item.entryId] = item;
+      });
+    } else if (Array.isArray(source)) {
+      source.forEach((row) => {
+        const item = normalizeAnnotation(row);
+        if (item) next[item.entryId] = item;
+      });
+    }
+  } catch (_) {
+    /* ignore broken storage */
+  }
+  state.annotations = next;
+}
+
+function persistAnnotations() {
+  const payload = {
+    version: 1,
+    updatedAt: nowIso(),
+    annotations: state.annotations,
+  };
+  try {
+    localStorage.setItem(ANNO_KEY, JSON.stringify(payload));
+    return true;
+  } catch (_) {
+    setHeartStatus("标注没有存上，可能是浏览器空间不足。");
+    return false;
+  }
+}
+
+function getAnnotation(entryId) {
+  const found = state.annotations[entryId];
+  return found ? { ...found } : emptyAnnotation(entryId);
+}
+
+function isStarred(entryId) {
+  const found = state.annotations[entryId];
+  return Boolean(found && found.starred);
+}
+
+function noteText(entryId) {
+  const found = state.annotations[entryId];
+  return found && found.note ? found.note : "";
+}
+
+function writeAnnotation(entryId, patch) {
+  const current = getAnnotation(entryId);
+  const next = {
+    entryId,
+    starred: patch.starred == null ? current.starred : Boolean(patch.starred),
+    note: patch.note == null ? current.note : String(patch.note).replace(/\r\n/g, "\n").slice(0, ANNO_NOTE_MAX),
+    updatedAt: nowIso(),
+  };
+  if (!next.starred && !next.note.trim()) delete state.annotations[entryId];
+  else state.annotations[entryId] = next;
+  persistAnnotations();
+  return getAnnotation(entryId);
+}
+
+function formatSavedAt(iso) {
+  if (!iso) return "尚未保存";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "尚未保存";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function noteSummary(note, limit = 42) {
+  const text = String(note || "").replace(/\s+/g, " ").trim();
+  if (!text) return "";
+  return text.length > limit ? `${text.slice(0, limit)}…` : text;
+}
+
+function orphanAnnotationCount() {
+  return Object.keys(state.annotations).filter((id) => !state.entries.has(id)).length;
+}
+
+function dateMarks(date) {
+  const items = entriesOn(date);
+  let starred = false;
+  const notes = [];
+  items.forEach((entry) => {
+    const anno = state.annotations[entry.id];
+    if (!anno) return;
+    if (anno.starred) starred = true;
+    const summary = noteSummary(anno.note, 36);
+    if (summary) notes.push(`${entry.title}：${summary}`);
+  });
+  return { starred, notes, hasNote: notes.length > 0 };
+}
+
+function entryIdFromHash() {
+  const hash = String(location.hash || "");
+  const match = hash.match(/^#entry\/(.+)$/);
+  if (!match) return "";
+  try {
+    return decodeURIComponent(match[1]);
+  } catch (_) {
+    return match[1];
+  }
+}
+
+function writeEntryHash(id, mode) {
+  if (!id) return;
+  const next = `#entry/${encodeURIComponent(id)}`;
+  if (location.hash === next) return;
+  applyingRoute = true;
+  if (mode === "replace") history.replaceState(null, "", next);
+  else history.pushState(null, "", next);
+  applyingRoute = false;
+}
+
+function setHeartStatus(text) {
+  const node = $("heartStatus");
+  if (node) node.textContent = text || "";
+}
+
+function syncHeartButton(entryId) {
+  const button = $("heartBtn");
+  if (!button) return;
+  const starred = isStarred(entryId);
+  button.classList.toggle("on", starred);
+  button.setAttribute("aria-pressed", String(starred));
+  button.setAttribute("aria-label", starred ? "取消心标（星标/收藏）" : "加入心标（星标/收藏）");
+  const icon = button.querySelector("[data-heart-icon]");
+  if (icon) icon.textContent = starred ? "♥" : "♡";
+  const label = button.querySelector("[data-heart-label]");
+  if (label) label.textContent = starred ? "已心标" : "心标";
+}
+
+function updateNoteMeta(entryId, note) {
+  const count = $("annoCount");
+  const saved = $("annoSaved");
+  const hint = $("annoHint");
+  const text = String(note || "");
+  if (count) count.textContent = `${Math.min(text.length, ANNO_NOTE_MAX)} / ${ANNO_NOTE_MAX}`;
+  const anno = getAnnotation(entryId);
+  if (saved) saved.textContent = anno.updatedAt ? `最近保存 ${formatSavedAt(anno.updatedAt)}` : "尚未保存";
+  if (hint) {
+    hint.hidden = isStarred(entryId) || !text.trim();
+  }
+}
+
+function saveCurrentNote(options = {}) {
+  const entryId = state.annoDraftId;
+  const area = $("annoNote");
+  if (!entryId || !area) return null;
+  if (state.activeId && state.activeId !== entryId) return null;
+  let note = area.value.replace(/\r\n/g, "\n");
+  if (note.length > ANNO_NOTE_MAX) {
+    note = note.slice(0, ANNO_NOTE_MAX);
+    area.value = note;
+  }
+  const current = getAnnotation(entryId);
+  const wantsStar = Boolean(note.trim()) && !current.starred;
+  if (note === current.note && !wantsStar && !options.force) {
+    state.annoDirty = false;
+    updateNoteMeta(entryId, note);
+    return current;
+  }
+  const saved = writeAnnotation(entryId, {
+    note,
+    starred: wantsStar ? true : current.starred,
+  });
+  state.annoDirty = false;
+  syncHeartButton(entryId);
+  updateNoteMeta(entryId, note);
+  if (state.view === "calendar" || state.view === "list") renderList();
+  if (!options.silent) {
+    setHeartStatus(wantsStar ? "批注已保存，并已开启心标。" : "批注已保存。");
+  } else if (wantsStar) {
+    setHeartStatus("批注已保存，并已开启心标。");
+  }
+  return saved;
+}
+
+function flushAnnotationDraft() {
+  window.clearTimeout(annoSaveTimer);
+  annoSaveTimer = 0;
+  if (!state.annoDirty) return;
+  saveCurrentNote({ silent: true, force: true });
+}
+
+function scheduleNoteSave() {
+  state.annoDirty = true;
+  const area = $("annoNote");
+  if (area) {
+    if (area.value.length > ANNO_NOTE_MAX) area.value = area.value.slice(0, ANNO_NOTE_MAX);
+    if (state.annoDraftId) updateNoteMeta(state.annoDraftId, area.value);
+  }
+  if (!state.autosave) return;
+  window.clearTimeout(annoSaveTimer);
+  annoSaveTimer = window.setTimeout(() => {
+    saveCurrentNote({ silent: true });
+  }, ANNO_DEBOUNCE_MS);
+}
+
+function annotationPanelHtml(entryId) {
+  const anno = getAnnotation(entryId);
+  const note = anno.note || "";
+  return `<section class="anno-panel" aria-labelledby="annoTitle">
+    <div class="anno-head">
+      <h2 id="annoTitle">批注</h2>
+      <span id="annoCount">${note.length} / ${ANNO_NOTE_MAX}</span>
+    </div>
+    <p class="anno-hint" id="annoHint"${isStarred(entryId) || !note.trim() ? " hidden" : ""}>保存批注时会同时开启心标，批注依附于心标/星标。</p>
+    <textarea id="annoNote" maxlength="${ANNO_NOTE_MAX}" rows="5" placeholder="写下这篇的批注，可换行。">${escapeHtml(note)}</textarea>
+    <div class="anno-meta">
+      <span id="annoSaved">${anno.updatedAt ? `最近保存 ${escapeHtml(formatSavedAt(anno.updatedAt))}` : "尚未保存"}</span>
+      <label class="anno-auto"><input type="checkbox" id="annoAutosave"${state.autosave ? " checked" : ""}> 停笔或失焦后自动保存</label>
+    </div>
+    <div class="anno-actions">
+      <button type="button" class="primary" id="annoSave">保存批注</button>
+      <button type="button" class="ghost" id="annoClear">清空批注</button>
+    </div>
+    <p class="anno-keys">快捷键：Ctrl / ⌘ + Enter 保存</p>
+  </section>`;
+}
+
+function bindAnnotationPanel(entryId) {
+  state.annoDraftId = entryId;
+  state.annoDirty = false;
+  const heart = $("heartBtn");
+  const area = $("annoNote");
+  if (heart) {
+    heart.onclick = () => {
+      flushAnnotationDraft();
+      const next = !isStarred(entryId);
+      if (!next && noteText(entryId).trim()) {
+        if (!confirm("取消心标后，批注仍会保留。确定取消这篇的心标/星标吗？")) return;
+      }
+      writeAnnotation(entryId, { starred: next });
+      syncHeartButton(entryId);
+      setHeartStatus(next ? "已加入心标。" : "已取消心标。");
+      renderList();
+      updateNoteMeta(entryId, $("annoNote") ? $("annoNote").value : noteText(entryId));
+    };
+  }
+  if (!area) return;
+  area.addEventListener("input", scheduleNoteSave);
+  area.addEventListener("blur", () => {
+    if (state.autosave) saveCurrentNote({ silent: true });
+  });
+  area.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+      event.preventDefault();
+      saveCurrentNote();
+    }
+  });
+  const save = $("annoSave");
+  const clear = $("annoClear");
+  const autosave = $("annoAutosave");
+  if (save) save.onclick = () => saveCurrentNote();
+  if (clear) {
+    clear.onclick = () => {
+      area.value = "";
+      saveCurrentNote({ force: true });
+      setHeartStatus("批注已清空。");
+    };
+  }
+  if (autosave) {
+    autosave.onchange = () => {
+      state.autosave = autosave.checked;
+      saveAnnotationSettings();
+      if (state.autosave && state.annoDirty) scheduleNoteSave();
+    };
+  }
+}
+
+function exportAnnotations() {
+  flushAnnotationDraft();
+  const payload = {
+    version: 1,
+    exportedAt: nowIso(),
+    storageKey: ANNO_KEY,
+    mergeHint: "导入时可选合并：同一 entryId 以较新的 updatedAt 为准。覆盖会替换当前全部标注。",
+    annotations: state.annotations,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `diary-annotations-${todayISO()}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function applyImportedAnnotations(incoming, mode) {
+  const next = mode === "overwrite" ? {} : { ...state.annotations };
+  Object.keys(incoming).forEach((id) => {
+    const item = incoming[id];
+    if (!item) return;
+    if (mode === "overwrite") {
+      next[id] = item;
+      return;
+    }
+    const prev = next[id];
+    if (!prev || String(item.updatedAt || "") >= String(prev.updatedAt || "")) next[id] = item;
+  });
+  state.annotations = next;
+  persistAnnotations();
+}
+
+function importAnnotationsFromFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const raw = JSON.parse(String(reader.result || ""));
+      const source = raw && raw.annotations && typeof raw.annotations === "object" ? raw.annotations : raw;
+      const incoming = {};
+      if (Array.isArray(source)) {
+        source.forEach((row) => {
+          const item = normalizeAnnotation(row);
+          if (item) incoming[item.entryId] = item;
+        });
+      } else if (source && typeof source === "object") {
+        Object.keys(source).forEach((key) => {
+          const item = normalizeAnnotation(source[key], key);
+          if (item) incoming[item.entryId] = item;
+        });
+      }
+      if (!Object.keys(incoming).length) {
+        alert("这个文件里没有可用的标注。");
+        return;
+      }
+      const merge = confirm("确定：合并导入，同一篇以较新的保存时间为准。\n取消：改为覆盖当前全部标注。");
+      if (!merge && !confirm("覆盖会替换当前全部心标和批注，确定继续吗？")) return;
+      applyImportedAnnotations(incoming, merge ? "merge" : "overwrite");
+      const orphans = orphanAnnotationCount();
+      renderList();
+      if (state.activeId && state.entries.has(state.activeId)) openEntry(state.activeId, { keepScroll: true, route: "none" });
+      alert(orphans ? `导入完成。有 ${orphans} 条标注找不到对应日记，已保留但不会显示在日历上。` : "导入完成。");
+    } catch (_) {
+      alert("导入失败，请确认文件是标注 JSON。");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function openEntryFromRoute() {
+  if (applyingRoute) return;
+  const id = entryIdFromHash();
+  if (!id || id === state.activeId) return;
+  if (state.catalog.some((entry) => entry.id === id)) openEntry(id, { route: "none" });
+}
+
 function visibleEntries() {
   let items = state.catalog.filter((entry) => !entry.pinned);
   if (state.query) {
@@ -711,10 +1119,12 @@ function entryButton(entry, showMonth) {
   const sub = showMonth && entry.date
     ? `<small class="ym">${Number(entry.date.slice(5, 7))}月</small>`
     : "";
-  return `<button type="button" class="entry${entry.id === state.activeId ? " active" : ""}" data-id="${escapeHtml(entry.id)}">
+  if (isStarred(entry.id)) bits.push("已心标");
+  if (noteText(entry.id).trim()) bits.push("有批注");
+  return `<button type="button" class="entry${entry.id === state.activeId ? " active" : ""}${isStarred(entry.id) ? " starred" : ""}" data-id="${escapeHtml(entry.id)}">
     <span class="day">${day}${sub}</span>
     <span>
-      <span class="title">${escapeHtml(entry.title)}</span>
+      <span class="title">${isStarred(entry.id) ? '<span class="entry-heart" aria-hidden="true">♥</span>' : ""}${escapeHtml(entry.title)}</span>
       ${bits.length ? `<span class="meta-line">${escapeHtml(bits.join(" · "))}</span>` : ""}
     </span>
   </button>`;
@@ -771,33 +1181,62 @@ function renderCalendar(list) {
   for (let day = 1; day <= days; day += 1) {
     const date = `${state.calY}-${String(state.calM + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     const has = entriesOn(date).length > 0;
+    const marks = dateMarks(date);
+    const filteredOut = (state.calFilter === "starred" && !marks.starred) || (state.calFilter === "noted" && !marks.hasNote);
     const classes = ["day-cell"];
     if (has) classes.push("has");
+    if (marks.starred) classes.push("starred");
+    if (marks.hasNote) classes.push("noted");
+    if (filteredOut) classes.push("dim");
     if (date === today) classes.push("today");
     if (date === state.calDate) classes.push("on");
-    cells.push(`<button type="button" class="${classes.join(" ")}" data-date="${date}">${day}</button>`);
+    const tip = [];
+    if (marks.starred) tip.push("已心标/星标");
+    if (marks.notes.length) tip.push(`批注：${marks.notes.join("；")}`);
+    const label = `${date}${tip.length ? "，" + tip.join("，") : ""}`;
+    cells.push(`<button type="button" class="${classes.join(" ")}" data-date="${date}" title="${escapeHtml(tip.join(" · "))}" aria-label="${escapeHtml(label)}">${day}${marks.starred ? '<i class="day-mark" aria-hidden="true">♥</i>' : ""}</button>`);
   }
-  const selected = entriesOn(state.calDate);
+  const selected = entriesOn(state.calDate).filter((entry) => {
+    if (state.calFilter === "starred") return isStarred(entry.id);
+    if (state.calFilter === "noted") return Boolean(noteText(entry.id).trim());
+    return true;
+  });
   let extra = "";
   if (state.calDate && selected.length) {
-    extra = `<div class="day-entries">${selected.map((entry) => (
-      `<button type="button" data-id="${escapeHtml(entry.id)}" class="${entry.id === state.activeId ? "active" : ""}">${escapeHtml(entry.title)}</button>`
-    )).join("")}</div>`;
+    extra = `<div class="day-entries">${selected.map((entry) => {
+      const summary = noteSummary(noteText(entry.id));
+      return `<button type="button" data-id="${escapeHtml(entry.id)}" class="${entry.id === state.activeId ? "active" : ""}">${isStarred(entry.id) ? "♥ " : ""}${escapeHtml(entry.title)}${summary ? `<small>${escapeHtml(summary)}</small>` : ""}</button>`;
+    }).join("")}</div>`;
+  } else if (state.calDate && entriesOn(state.calDate).length) {
+    extra = `<div class="cal-empty">这一天没有符合当前筛选的标注。</div>`;
   } else if (state.calDate) {
     extra = `<div class="cal-empty">${escapeHtml(formatMeta({ date: state.calDate }))}<br>这一天还没有日记<button type="button" id="writeThisDay">写这一天</button></div>`;
   }
+  const orphans = orphanAnnotationCount();
   list.innerHTML = `<div class="calendar">
     <div class="cal-nav">
       <button type="button" id="calPrev" aria-label="上个月">‹</button>
       <strong>${state.calY}年${state.calM + 1}月</strong>
       <button type="button" id="calNext" aria-label="下个月">›</button>
     </div>
+    <div class="cal-filters" role="group" aria-label="标注筛选">
+      <button type="button" data-cal-filter="all"${state.calFilter === "all" ? ' class="on"' : ""}>全部</button>
+      <button type="button" data-cal-filter="starred"${state.calFilter === "starred" ? ' class="on"' : ""}>仅看已标注</button>
+      <button type="button" data-cal-filter="noted"${state.calFilter === "noted" ? ' class="on"' : ""}>仅看有批注</button>
+    </div>
     <div class="weekdays">${"一二三四五六日".split("").map((day) => `<span>${day}</span>`).join("")}</div>
     <div class="days">${cells.join("")}</div>
+    ${orphans ? `<p class="cal-orphan">有 ${orphans} 条残留标注找不到对应日记，已忽略显示。</p>` : ""}
     ${extra}
   </div>`;
   $("calPrev").onclick = () => shiftMonth(-1);
   $("calNext").onclick = () => shiftMonth(1);
+  list.querySelectorAll("[data-cal-filter]").forEach((button) => {
+    button.onclick = () => {
+      state.calFilter = button.dataset.calFilter;
+      renderList();
+    };
+  });
   const write = $("writeThisDay");
   if (write) write.onclick = () => openComposer(state.calDate);
 }
@@ -836,18 +1275,32 @@ function articleHtml(entry) {
   const remove = entry.user
     ? `<button type="button" class="danger-text" id="deleteBtn">删除这篇</button>`
     : "";
-  return `<article class="page">
-    <div class="eyebrow">${entry.pinned ? "开篇" : "深度日记"}</div>
-    <h1>${escapeHtml(entry.title)}</h1>
-    <div class="meta">${escapeHtml(bits.join("  ·  "))}</div>
+  const anno = getAnnotation(entry.id);
+  return `<article class="page" data-entry-id="${escapeHtml(entry.id)}">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">${entry.pinned ? "开篇" : "深度日记"}</div>
+        <h1>${escapeHtml(entry.title)}</h1>
+        <div class="meta">${escapeHtml(bits.join("  ·  "))}</div>
+      </div>
+      <button type="button" class="heart-btn${anno.starred ? " on" : ""}" id="heartBtn" aria-pressed="${anno.starred ? "true" : "false"}" aria-label="${anno.starred ? "取消心标（星标/收藏）" : "加入心标（星标/收藏）"}">
+        <span data-heart-icon aria-hidden="true">${anno.starred ? "♥" : "♡"}</span>
+        <span data-heart-label>${anno.starred ? "已心标" : "心标"}</span>
+      </button>
+    </div>
+    <p class="heart-status" id="heartStatus" role="status" aria-live="polite"></p>
     <div class="article">${renderMarkdown(entry.markdown)}</div>
     <div class="endmark">完</div>
+    ${annotationPanelHtml(entry.id)}
     ${remove}
   </article>`;
 }
 
 async function openEntry(id, options = {}) {
+  if (state.annoDraftId && state.annoDraftId !== id) flushAnnotationDraft();
+  else if (state.activeId && state.activeId !== id) flushAnnotationDraft();
   state.activeId = id;
+  if (options.route !== "none") writeEntryHash(id, options.route || "push");
   try {
     localStorage.setItem("diary-last", id);
   } catch (_) {
@@ -868,6 +1321,7 @@ async function openEntry(id, options = {}) {
   reader.innerHTML = articleHtml(entry);
   reader.scrollTop = 0;
   bindGallery(reader);
+  bindAnnotationPanel(entry.id);
   const remove = $("deleteBtn");
   if (remove) {
     remove.onclick = async () => {
@@ -884,7 +1338,7 @@ async function openEntry(id, options = {}) {
       renderYears();
       renderList();
       const next = datedEntries()[0];
-      if (next) openEntry(next.id);
+      if (next) openEntry(next.id, { route: "replace" });
       else {
         state.activeId = null;
         reader.innerHTML = `<p class="loading">目录空了。</p>`;
@@ -1002,11 +1456,14 @@ function refreshSearch(query) {
 }
 
 function selectDate(date) {
+  flushAnnotationDraft();
   state.calDate = date;
   const items = entriesOn(date);
   renderList();
   if (items.length) openEntry(items[0].id);
   else {
+    state.annoDraftId = null;
+    state.annoDirty = false;
     state.activeId = null;
     $("crumb").textContent = formatMeta({ date });
     document.title = `${formatMeta({ date })} · 深度日记`;
@@ -1029,19 +1486,24 @@ async function init() {
   source.forEach(rememberEntry);
   (await loadUserEntries()).forEach(rememberEntry);
   rebuildCatalog();
+  loadAnnotationSettings();
+  loadAnnotations();
   const dated = datedEntries();
-  let initial = null;
-  try {
-    initial = localStorage.getItem("diary-last");
-  } catch (_) {
+  let initial = entryIdFromHash();
+  if (!state.catalog.some((entry) => entry.id === initial)) {
     initial = null;
+    try {
+      initial = localStorage.getItem("diary-last");
+    } catch (_) {
+      initial = null;
+    }
   }
   if (!state.catalog.some((entry) => entry.id === initial)) initial = dated[0] && dated[0].id;
   const opening = state.catalog.find((entry) => entry.id === initial);
   state.year = opening && opening.date ? opening.date.slice(0, 4) : (dated[0] ? dated[0].date.slice(0, 4) : "all");
   renderYears();
   renderList();
-  if (initial) openEntry(initial);
+  if (initial) openEntry(initial, { route: "replace" });
 }
 
 $("years").addEventListener("click", (event) => {
@@ -1072,6 +1534,17 @@ $("reader").addEventListener("click", (event) => {
 
 $("viewList").onclick = () => setView("list");
 $("viewCal").onclick = () => setView("calendar");
+$("exportAnno").onclick = exportAnnotations;
+$("importAnno").onclick = () => $("importAnnoFile").click();
+$("importAnnoFile").addEventListener("change", () => {
+  const file = $("importAnnoFile").files && $("importAnnoFile").files[0];
+  $("importAnnoFile").value = "";
+  if (file) importAnnotationsFromFile(file);
+});
+window.addEventListener("hashchange", openEntryFromRoute);
+window.addEventListener("popstate", openEntryFromRoute);
+window.addEventListener("pagehide", flushAnnotationDraft);
+window.addEventListener("beforeunload", flushAnnotationDraft);
 $("composeBtn").onclick = () => openComposer();
 $("composeSide").onclick = () => openComposer();
 $("menuBtn").onclick = openSidebar;
